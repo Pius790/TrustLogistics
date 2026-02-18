@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Admin Chat • Trust Logistics</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="CSS/bootstrap.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="admin_chat.css">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Mobile Navigation Bar (visible only on mobile) -->
+<nav class="mobile-nav d-lg-none">
+  <div class="mobile-nav-header" id="mobileNavHeader">
+    <div class="mobile-nav-left">
+      <button class="mobile-back-btn" id="mobileBackBtn" onclick="goBackToList()" style="display: none;">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <h5 class="mobile-nav-title" id="mobileNavTitle">Chats</h5>
+    </div>
+    <div class="mobile-nav-right">
+      <button class="mobile-nav-icon" id="newChatBtn" onclick="showNewChatOptions()">
+        <i class="fas fa-edit"></i>
+      </button>
+      <button class="mobile-nav-icon" id="menuBtn" onclick="toggleMobileMenu()">
+        <i class="fas fa-ellipsis-v"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu Dropdown (Hidden by default) -->
+<div class="mobile-menu-dropdown" id="mobileMenuDropdown" style="display: none;">
+  <div class="menu-item" onclick="refreshChats()">
+    <i class="fas fa-sync-alt me-2"></i> Refresh
+  </div>
+  <div class="menu-item" onclick="markAllAsRead()">
+    <i class="fas fa-check-double me-2"></i> Mark all as read
+  </div>
+  <div class="menu-item" onclick="filterUnread()">
+    <i class="fas fa-envelope me-2"></i> Show unread only
+  </div>
+  <div class="menu-item" onclick="sortByRecent()">
+    <i class="fas fa-clock me-2"></i> Sort by recent
+  </div>
+  <div class="menu-item" onclick="logout()">
+    <i class="fas fa-sign-out-alt me-2"></i> Logout
+  </div>
+</div>
+
+<!-- New Chat Options Modal (Hidden by default) -->
+<div class="modal-overlay" id="newChatModal" style="display: none;" onclick="closeNewChatModal()">
+  <div class="modal-content glass-card" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h5>Start New Chat</h5>
+      <button class="close-btn" onclick="closeNewChatModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="menu-item" onclick="startChatWithTracking()">
+        <i class="fas fa-barcode me-3"></i>
+        <div>
+          <strong>By Tracking Code</strong>
+          <p class="small opacity-75 mb-0">Start chat with specific shipment</p>
+        </div>
+      </div>
+      <div class="menu-item" onclick="startChatWithCustomer()">
+        <i class="fas fa-user me-3"></i>
+        <div>
+          <strong>New Customer</strong>
+          <p class="small opacity-75 mb-0">Start blank conversation</p>
+        </div>
+      </div>
+      <div class="menu-item" onclick="startGroupChat()">
+        <i class="fas fa-users me-3"></i>
+        <div>
+          <strong>Group Chat</strong>
+          <p class="small opacity-75 mb-0">Start conversation with multiple admins</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Desktop Navbar (visible only on desktop) -->
+  <nav class="desktop-nav d-none d-lg-block">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="col-6">
+          <h5 class="mb-0 brand-text">
+            <i class="fas fa-headset me-2"></i>Admin Chat Dashboard
+          </h5>
+        </div>
+        <div class="col-6 text-end">
+          <span class="badge bg-primary" id="desktopActiveCount">0 active</span>
+          <a href="admin.html" class="btn glass-btn btn-sm ms-3">
+            <i class="fas fa-arrow-left me-2"></i>Back to Admin
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="chat-main-container">
+    <!-- CHAT LIST VIEW (visible by default on mobile, always visible on desktop) -->
+    <div class="chat-list-view" id="chatListView">
+      <div class="chat-list-header d-none d-lg-block">
+        <div class="d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">Active Conversations</h5>
+          <span class="badge bg-primary" id="desktopChatCount">0</span>
+        </div>
+        <div class="search-box mt-3">
+          <input type="text" class="form-control search-input" id="chatSearch" placeholder="Search chats...">
+        </div>
+      </div>
+      
+      <!-- Mobile Search (visible only on mobile) -->
+      <div class="mobile-search d-lg-none">
+        <input type="text" class="form-control search-input" placeholder="Search chats...">
+      </div>
+      
+      <!-- Chat List -->
+      <div class="chat-list" id="chatList">
+        <!-- Loading State -->
+        <div class="text-center py-5">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <p class="mt-3 opacity-75">Loading conversations...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAT WINDOW VIEW (hidden by default on mobile, always visible on desktop) -->
+    <div class="chat-window-view" id="chatWindowView">
+      <!-- Empty State (shown when no chat selected) -->
+      <div class="empty-chat-window" id="emptyChatWindow">
+        <i class="fas fa-comments"></i>
+        <h5>Select a conversation</h5>
+        <p class="opacity-75">Choose a chat from the list to start messaging</p>
+      </div>
+
+      <!-- Active Chat Window (hidden by default) -->
+      <div class="active-chat-window" id="activeChatWindow" style="display: none;">
+        <!-- Chat Header -->
+        <div class="chat-window-header">
+          <div class="customer-info" id="chatWindowCustomerInfo">
+            <!-- Dynamically populated -->
+          </div>
+          <div class="chat-window-actions">
+            <button class="action-icon" onclick="refreshCurrentChat()">
+              <i class="fas fa-sync-alt"></i>
+            </button>
+            <button class="action-icon d-lg-none" onclick="closeChatWindow()">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages Area -->
+        <div class="messages-area" id="chatMessagesArea">
+          <!-- Messages will be loaded here -->
+        </div>
+
+      <!-- Quick Replies Container with Clickable Indicators -->
+<div class="quick-replies-container">
+  <div class="quick-replies-panel">
+    <div class="quick-replies-scroll" id="quickRepliesScroll">
+      <button class="quick-reply-btn" onclick="sendQuickReply('I\'ll check your order status right away.')">
+        <i class="fas fa-search me-1"></i> Check Order
+      </button>
+      <button class="quick-reply-btn" onclick="sendQuickReply('Your estimated delivery time is within 24 hours.')">
+        <i class="fas fa-clock me-1"></i> Delivery Time
+      </button>
+      <button class="quick-reply-btn" onclick="sendQuickReply('Please provide your tracking code.')">
+        <i class="fas fa-barcode me-1"></i> Request Tracking
+      </button>
+      <button class="quick-reply-btn" onclick="sendQuickReply('I\'ve contacted the delivery team.')">
+        <i class="fas fa-truck me-1"></i> Contact Driver
+      </button>
+      <button class="quick-reply-btn" onclick="sendQuickReply('Your package will arrive today.')">
+        <i class="fas fa-check-circle me-1"></i> Today Delivery
+      </button>
+      <button class="quick-reply-btn" onclick="sendQuickReply('Sorry for the delay.')">
+        <i class="fas fa-exclamation-circle me-1"></i> Apologize
+      </button>
+      <button class="quick-reply-btn" onclick="sendQuickReply('Can I have your phone number?')">
+        <i class="fas fa-phone me-1"></i> Request Phone
+      </button>
+      <button class="quick-reply-btn" onclick="sendQuickReply('Please provide your address.')">
+        <i class="fas fa-map-marker-alt me-1"></i> Request Address
+      </button>
+    </div>
+  </div>
+  
+  <!-- Clickable Scroll Indicators -->
+  <div class="scroll-indicator left" id="scrollIndicatorLeft" onclick="scrollQuickReplies('left')">
+    <i class="fas fa-chevron-left"></i>
+  </div>
+  <div class="scroll-indicator right" id="scrollIndicatorRight" onclick="scrollQuickReplies('right')">
+    <i class="fas fa-chevron-right"></i>
+  </div>
+</div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-container">
+          <div class="input-wrapper">
+            <textarea class="admin-textarea" 
+                      id="messageInput" 
+                      placeholder="Type your message..." 
+                      rows="1"></textarea>
+            <div class="input-actions">
+              <button class="input-action-btn" onclick="toggleEmojiPicker()">
+                <i class="far fa-smile"></i>
+              </button>
+              <button class="input-action-btn send-btn" onclick="sendMessage()" id="sendButton">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simple Emoji Picker -->
+  <div class="emoji-picker" id="emojiPicker" style="display: none;">
+    <div class="emoji-grid">
+      <span onclick="addEmoji('😊')">😊</span>
+      <span onclick="addEmoji('👍')">👍</span>
+      <span onclick="addEmoji('🎉')">🎉</span>
+      <span onclick="addEmoji('❤️')">❤️</span>
+      <span onclick="addEmoji('😂')">😂</span>
+      <span onclick="addEmoji('😮')">😮</span>
+      <span onclick="addEmoji('📦')">📦</span>
+      <span onclick="addEmoji('🚚')">🚚</span>
+      <span onclick="addEmoji('⏰')">⏰</span>
+      <span onclick="addEmoji('✅')">✅</span>
+      <span onclick="addEmoji('❌')">❌</span>
+      <span onclick="addEmoji('👋')">👋</span>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="JS/bootstrap.bundle.min.js"></script>
+  
+  <!-- Chat JavaScript -->
+  <script src="admin_chat.js"></script>
+</body>
+</html>

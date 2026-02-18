@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+ <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Package Status • Trusted Delivery</title>
+  
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="CSS/bootstrap.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dark-space-bg">
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg fixed-top glass-navbar">
+    <div class="container">
+      <a class="navbar-brand fw-bold neon-text" href="index.html">
+        <i class="fas fa-rocket me-2"></i>Trusted Delivery
+      </a>
+      <a href="index.html" class="btn glass-btn">
+        <i class="fas fa-arrow-left me-2"></i> Back to Tracking
+      </a>
+    </div>
+  </nav>
+
+  <!-- Status Content -->
+  <main class="container py-5 mt-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <!-- Loading/Error States -->
+        <div id="loading-state" class="text-center py-5">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <p class="mt-3 opacity-75">Loading package details...</p>
+        </div>
+        
+        <div id="error-state" class="glass-card p-5 text-center" style="display: none;">
+          <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+          <h3 class="mb-3">Package Not Found</h3>
+          <p class="opacity-75 mb-4">The tracking code could not be found or has expired.</p>
+          <a href="index.html" class="btn neon-btn-primary">
+            <i class="fas fa-search me-2"></i> Track Another Package
+          </a>
+        </div>
+        
+        <!-- Status Display (hidden by default) -->
+        <div id="status-display" style="display: none;">
+          <!-- Package Header -->
+          <div class="glass-card p-4 mb-4">
+            <div class="row align-items-center">
+              <div class="col-md-8">
+                <h2 class="mb-2" id="package-id">XP4892K</h2>
+                <div class="d-flex align-items-center gap-3">
+                  <span class="badge bg-primary fs-6" id="package-status">In Transit</span>
+                  <span class="opacity-75" id="last-update">Updated: Just now</span>
+                </div>
+              </div>
+              <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <button class="btn glass-btn me-2" onclick="shareStatus()">
+                  <i class="fas fa-share-alt me-2"></i> Share
+                </button>
+                <a href="index.html" class="btn neon-btn-primary">
+                  <i class="fas fa-search me-2"></i> Track Another
+                </a>
+              </div>
+            </div>
+          </div>
+          
+        <!-- Stats Grid -->
+<div class="row mb-4">
+  <div class="col-md-4 col-6 mb-3">
+    <div class="glass-card-sm text-center py-3">
+      <div class="h4 mb-2" id="weight-value">Loading...</div>
+      <div class="small opacity-75">Weight</div>
+    </div>
+  </div>
+  <div class="col-md-4 col-6 mb-3">
+    <div class="glass-card-sm text-center py-3">
+      <div class="h4 mb-2" id="progress-value">65%</div>
+      <div class="small opacity-75">Progress</div>
+    </div>
+  </div>
+  <div class="col-md-4 col-6 mb-3">
+    <div class="glass-card-sm text-center py-3">
+      <div class="h4 mb-2" id="service-type">Loading...</div>
+      <div class="small opacity-75">Service</div>
+    </div>
+  </div>
+</div>
+          
+          <!-- Route Timeline -->
+          <div class="glass-card p-4 mb-4">
+            <h4 class="mb-4">
+              <i class="fas fa-route me-2"></i> Delivery Timeline
+            </h4>
+            <div class="timeline" id="delivery-timeline">
+              <!-- Will be populated by JavaScript -->
+            </div>
+          </div>
+          
+          <!-- Package Details -->
+          <div class="row">
+            <div class="col-md-6 mb-4">
+              <div class="glass-card h-100 p-4">
+                <h4 class="mb-4">
+                  <i class="fas fa-info-circle me-2"></i> Package Details
+                </h4>
+                <table class="table table-borderless">
+                  <tr>
+                    <td class="opacity-75">Sender:</td>
+                    <td id="sender-name">TechCorp Inc.</td>
+                  </tr>
+                  <tr>
+                    <td class="opacity-75">Receiver:</td>
+                    <td id="receiver-name">John Smith</td>
+                  </tr>
+                  <tr>
+                    <td class="opacity-75">Origin:</td>
+                    <td id="origin-city">New York, NY</td>
+                  </tr>
+                  <tr>
+                    <td class="opacity-75">Destination:</td>
+                    <td id="destination-city">Boston, MA</td>
+                  </tr>
+                  <tr>
+                    <td class="opacity-75">Dimensions:</td>
+                    <td id="dimensions">30 × 20 × 15 cm</td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+              <div class="glass-card h-100 p-4">
+                <h4 class="mb-4">
+                  <i class="fas fa-map-marked-alt me-2"></i> Live Location
+                </h4>
+                <!-- Simple map visualization -->
+                <div class="map-visualization">
+                  <div class="map-container glass-card-sm p-3">
+                    <div class="route-line"></div>
+                    <div class="current-location">
+                      <div class="pulse-marker"></div>
+                      <span class="location-label">Current Location</span>
+                    </div>
+                    <div class="origin-point">
+                      <i class="fas fa-flag"></i>
+                      <span class="location-label">Origin</span>
+                    </div>
+                    <div class="destination-point">
+                      <i class="fas fa-map-marker-alt"></i>
+                      <span class="location-label">Destination</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="glass-footer py-4">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-3 mb-md-0">
+          <h4 class="neon-text fw-bold">
+            <i class="fas fa-rocket me-2"></i>Trusted Delivery
+          </h4>
+          <p class="small opacity-75 mb-0">The future of delivery tracking is here</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  
+<script src="JS/bootstrap.bundle.min.js"></script>
+
+<script src="script.js?version=<?php echo time(); ?>"></script>
+
+ <!-- In status.html, replace the JavaScript section with this: -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('Status page loaded');
+  
+  // Clear any cached data
+  if (window.performance && window.performance.navigation.type === 2) {
+    // Page was loaded from cache, force reload
+    window.location.reload(true);
+  }
+  
+  // Get tracking code from URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const trackingCode = urlParams.get('code');
+  
+  console.log('Tracking code from URL:', trackingCode);
+  
+  if (!trackingCode) {
+    console.error('No tracking code in URL');
+    showError('No tracking code provided');
+    return;
+  }
+  
+  // Fetch package details with cache-busting
+  fetchPackageDetails(trackingCode);
+});
+
+async function fetchPackageDetails(trackingCode) {
+  console.log('Fetching details for:', trackingCode);
+  
+  try {
+    // Show loading
+    document.getElementById('loading-state').style.display = 'block';
+    
+    // Add timestamp to prevent caching
+    const timestamp = new Date().getTime();
+    
+    const response = await fetch("backend/track_shipment.php", {
+      method: "POST",
+      headers: { 
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Cache-Control": "no-cache, no-store, must-revalidate",
+        "Pragma": "no-cache",
+        "Expires": "0"
+      },
+      body: "tracking_code=" + encodeURIComponent(trackingCode) + "&_=" + timestamp
+    });
+    
+    console.log('Response status:', response.status, response.statusText);
+    
+    const responseText = await response.text();
+    console.log('Raw response:', responseText);
+    
+    let data;
+    try {
+      data = JSON.parse(responseText);
+    } catch (e) {
+      console.error('JSON parse error:', e, 'Response:', responseText);
+      showError('Invalid server response');
+      return;
+    }
+    
+    console.log('Parsed data:', data);
+    
+    // Hide loading
+    document.getElementById('loading-state').style.display = 'none';
+    
+    if (!data.success) {
+      showError(data.error || 'Package not found');
+    } else {
+      displayPackageData(data.shipment, trackingCode);
+    }
+  } catch (error) {
+    console.error('Fetch error:', error);
+    document.getElementById('loading-state').style.display = 'none';
+    showError('Network error. Please check connection.');
+  }
+}
+
+function displayPackageData(shipment, trackingCode) {
+  console.log('Displaying data:', shipment);
+  
+  // Update basic info
+  document.getElementById('package-id').textContent = trackingCode;
+  document.getElementById('last-update').textContent = `Updated: ${formatDate(shipment.last_updated)}`;
+  
+  // Update dynamic stats
+  document.getElementById('weight-value').textContent = shipment.package.weight || 'N/A';
+  document.getElementById('service-type').textContent = shipment.package.shipment_method || 'N/A';
+  
+  // Update package details
+  document.getElementById('sender-name').textContent = shipment.sender.name || 'N/A';
+  document.getElementById('receiver-name').textContent = shipment.receiver.name || 'N/A';
+  document.getElementById('origin-city').textContent = shipment.delivery.origin || 'N/A';
+  document.getElementById('destination-city').textContent = shipment.delivery.destination || 'N/A';
+  
+  // Calculate and update progress
+  updateProgressBar(shipment.delivery.expected_date);
+  
+  // Show the status display
+  document.getElementById('status-display').style.display = 'block';
+  
+  // Build timeline
+  buildTimeline();
+}
+
+function updateProgressBar(expectedDate) {
+  const progressElement = document.getElementById('progress-value');
+  
+  if (!expectedDate || expectedDate === 'N/A') {
+    progressElement.textContent = 'N/A';
+    return;
+  }
+  
+  try {
+    const expected = new Date(expectedDate);
+    const now = new Date();
+    const created = new Date(now.getTime() - (3 * 24 * 60 * 60 * 1000)); // Assume created 3 days ago
+    
+    const totalTime = expected - created;
+    const elapsedTime = now - created;
+    
+    let progress = Math.min(65, Math.max(15, Math.round((elapsedTime / totalTime) * 100)));
+    
+    progressElement.textContent = `${progress}%`;
+  } catch (error) {
+    console.error('Error calculating progress:', error);
+    progressElement.textContent = '65%';
+  }
+}
+
+function buildTimeline() {
+  const timeline = document.getElementById('delivery-timeline');
+  
+  timeline.innerHTML = `
+    <div class="timeline-step completed-step">
+      <div class="step-icon">
+        <i class="fas fa-box"></i>
+      </div>
+      <div class="step-content">
+        <h6 class="mb-1">Order Placed</h6>
+        <p class="small opacity-75 mb-0">Shipment Created</p>
+      </div>
+      <div class="step-connector"></div>
+    </div>
+    
+    <div class="timeline-step current-step">
+      <div class="step-icon">
+        <i class="fas fa-truck"></i>
+      </div>
+      <div class="step-content">
+        <h6 class="mb-1">In Transit</h6>
+        <p class="small opacity-75 mb-0">Package is on the way</p>
+        <span class="badge bg-primary mt-1">CURRENT</span>
+      </div>
+      <div class="step-connector"></div>
+    </div>
+    
+    <div class="timeline-step">
+      <div class="step-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <div class="step-content">
+        <h6 class="mb-1">Delivered</h6>
+        <p class="small opacity-75 mb-0">Expected delivery pending</p>
+      </div>
+    </div>
+  `;
+}
+
+function showError(message) {
+  console.log('Showing error:', message);
+  document.getElementById('loading-state').style.display = 'none';
+  document.getElementById('error-state').style.display = 'block';
+  
+  // Update error message if needed
+  const errorMsg = document.querySelector('#error-state p');
+  if (errorMsg && message) {
+    errorMsg.textContent = message;
+  }
+}
+
+function formatDate(dateString) {
+  if (!dateString || dateString === 'N/A') return 'N/A';
+  
+  try {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  } catch {
+    return dateString;
+  }
+}
+
+function shareStatus() {
+  const url = window.location.href;
+  navigator.clipboard.writeText(url).then(() => {
+    alert('Tracking link copied to clipboard!');
+  });
+}
+
+// Make functions available globally
+window.shareStatus = shareStatus;
+</script>
+  
+  <style>
+    /* Status Page Specific Styles */
+    .timeline {
+      position: relative;
+      padding-left: 50px;
+    }
+    
+    .timeline-step {
+      position: relative;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: flex-start;
+    }
+    
+    .step-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(0, 243, 255, 0.1);
+      border: 2px solid rgba(0, 243, 255, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: -50px;
+      position: absolute;
+      left: 0;
+      z-index: 2;
+    }
+    
+    .current-step .step-icon {
+      background: rgba(0, 243, 255, 0.2);
+      border-color: var(--neon-cyan);
+      animation: pulse 2s infinite;
+    }
+    
+    .step-content {
+      margin-left: 15px;
+      flex: 1;
+    }
+    
+    .step-connector {
+      position: absolute;
+      left: 19px;
+      top: 40px;
+      bottom: -30px;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 1;
+    }
+    
+    .map-container {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    
+    .route-line {
+      position: absolute;
+      top: 50%;
+      left: 20%;
+      right: 20%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+    }
+    
+    .current-location {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    
+    .pulse-marker {
+      width: 20px;
+      height: 20px;
+      background: var(--neon-cyan);
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      animation: pulse 2s infinite;
+    }
+    
+    .origin-point, .destination-point {
+      position: absolute;
+      top: 30px;
+      color: var(--neon-purple);
+    }
+    
+    .origin-point { left: 30px; }
+    .destination-point { right: 30px; }
+    
+    .location-label {
+      display: block;
+      font-size: 0.8rem;
+      margin-top: 5px;
+    }
+    
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 243, 255, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(0, 243, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 243, 255, 0); }
+    }
+  </style>
+</body>
+</html>

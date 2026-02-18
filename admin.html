@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trust Logistics • Admin Panel</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="CSS/bootstrap.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="s" href="">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dark-space-bg">
+
+  <!-- Animated Background -->
+  <div class="particles-container"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top glass-navbar">
+    <div class="container">
+      <a class="navbar-brand fw-bold neon-text" href="#">
+        <i class="fas fa-rocket me-2"></i>Trust Logistics • Admin
+      </a>
+      
+      <button class="navbar-toggler glass-btn" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav" aria-controls="adminNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="adminNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Admin Panel -->
+  <section class="min-vh-100 d-flex align-items-center">
+  <div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="glass-card p-4 p-lg-5">
+          <div class="text-center mb-5">
+            <div class="admin-icon mb-4">
+              <i class="fas fa-user-shield"></i>
+            </div>
+            <h1 class="display-5 fw-bold mb-3">
+              <span class="neon-text">Admin Panel</span>
+            </h1>
+            <p class="lead opacity-75">Add new shipments and manage deliveries</p>
+          </div>
+          
+          <!-- Chat Sessions Button -->
+          <div class="mb-4">
+            <div class="glass-card-sm p-4">
+              <div class="row align-items-center">
+                <div class="col-md-8 mb-3 mb-md-0">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="chat-icon-wrapper">
+                      <i class="fas fa-comments"></i>
+                      <span class="notification-badge" ></span>
+                    </div>
+                    <div>
+                      <h5 class="mb-1">Live Chat Sessions</h5>
+                      <p class="small opacity-75 mb-0">Manage customer conversations and provide real-time support</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 text-md-end">
+                  <a href="admin_chat.html" class="btn neon-btn-primary w-100" onclick="openChatDashboard()">
+                    <i class="fas fa-comment-dots me-2"></i>View Chat Sessions
+                    <span class="badge bg-danger ms-2" id="activeChatsBadge" style="display: none;">New</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+            <!-- Form Container -->
+            <div class="glass-card p-4 mb-4">
+              <h2 class="text-center fw-bold mb-4">
+                <i class="fas fa-plus-circle me-2"></i>Add New Shipment
+              </h2>
+           <form id="add-shipment-form">
+  <div class="row">
+    <!-- Sender Info -->
+    <div class="col-md-6 mb-4">
+      <div class="form-floating">
+        <input 
+          type="text" 
+          class="form-control glass-input" 
+          id="sender_name" 
+          name="sender_name" 
+          placeholder="Sender Name"
+          required
+        >
+        <label for="sender_name" class="opacity-75">
+          <i class="fas fa-user me-2"></i>Sender Name
+        </label>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="form-floating">
+        <input 
+          type="text" 
+          class="form-control glass-input" 
+          id="sender_address" 
+          name="sender_address" 
+          placeholder="Sender Address"
+        >
+        <label for="sender_address" class="opacity-75">
+          <i class="fas fa-home me-2"></i>Sender Address
+        </label>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="form-floating">
+        <input 
+          type="tel" 
+          class="form-control glass-input" 
+          id="sender_phone" 
+          name="sender_phone" 
+          placeholder="Sender Phone"
+        >
+        <label for="sender_phone" class="opacity-75">
+          <i class="fas fa-phone me-2"></i>Sender Phone
+        </label>
+      </div>
+    </div>
+
+    <!-- Receiver Info -->
+    <div class="col-md-6 mb-4">
+      <div class="form-floating">
+        <input 
+          type="text" 
+          class="form-control glass-input" 
+          id="receiver_name" 
+          name="receiver_name" 
+          placeholder="Receiver Name"
+          required
+        >
+        <label for="receiver_name" class="opacity-75">
+          <i class="fas fa-user-friends me-2"></i>Receiver Name
+        </label>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="form-floating">
+        <input 
+          type="text" 
+          class="form-control glass-input" 
+          id="receiver_address" 
+          name="receiver_address" 
+          placeholder="Receiver Address"
+        >
+        <label for="receiver_address" class="opacity-75">
+          <i class="fas fa-home me-2"></i>Receiver Address
+        </label>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="form-floating">
+        <input 
+          type="tel" 
+          class="form-control glass-input" 
+          id="receiver_phone" 
+          name="receiver_phone" 
+          placeholder="Receiver Phone"
+        >
+        <label for="receiver_phone" class="opacity-75">
+          <i class="fas fa-phone me-2"></i>Receiver Phone
+        </label>
+      </div>
+    </div>
+
+    <!-- Origin & Destination -->
+    <div class="col-md-6 mb-4">
+      <div class="form-floating">
+        <input 
+          type="text" 
+          class="form-control glass-input" 
+          id="origin" 
+          name="origin" 
+          placeholder="Origin City"
+          required
+        >
+        <label for="origin" class="opacity-75">
+          <i class="fas fa-map-marker-alt me-2"></i>Origin City
+        </label>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="form-floating">
+        <input 
+          type="text" 
+          class="form-control glass-input" 
+          id="destination" 
+          name="destination" 
+          placeholder="Destination City"
+          required
+        >
+        <label for="destination" class="opacity-75">
+          <i class="fas fa-flag-checkered me-2"></i>Destination City
+        </label>
+      </div>
+    </div>
+
+    <!-- Package Details -->
+    <div class="col-md-6 mb-4">
+      <div class="form-floating">
+        <select class="form-control glass-input" id="shipment_method" name="shipment_method">
+          <option value="Air Freight">Air Freight</option>
+          <option value="Ground Shipping">Ground Shipping</option>
+          <option value="Express Delivery">Express Delivery</option>
+          <option value="Standard Shipping">Standard Shipping</option>
+        </select>
+        <label for="shipment_method" class="opacity-75">
+          <i class="fas fa-shipping-fast me-2"></i>Shipment Method
+        </label>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="form-floating">
+        <input 
+          type="text" 
+          class="form-control glass-input" 
+          id="weight" 
+          name="weight" 
+          placeholder="Package Weight"
+        >
+        <label for="weight" class="opacity-75">
+          <i class="fas fa-weight me-2"></i>Package Weight (kg)
+        </label>
+      </div>
+    </div>
+
+    <!-- Expected Delivery -->
+    <div class="col-12 mb-4">
+      <div class="form-floating">
+        <input 
+          type="date" 
+          class="form-control glass-input" 
+          id="expected_delivery" 
+          name="expected_delivery" 
+          required
+        >
+        <label for="expected_delivery" class="opacity-75">
+          <i class="fas fa-calendar-alt me-2"></i>Expected Delivery Date
+        </label>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="col-12">
+      <div class="d-grid">
+        <button type="submit" class="btn neon-btn-primary btn-lg py-3">
+          <i class="fas fa-paper-plane me-2"></i>Add Shipment
+        </button>
+      </div>
+    </div>
+  </div>
+</form>
+
+              <!-- Response Area -->
+              <div id="response" class="mt-4 text-center"></div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="row mt-5">
+              <div class="col-md-4 mb-3">
+                <div class="glass-card-sm text-center py-4">
+                  <i class="fas fa-box-open fa-2x mb-3 neon-text"></i>
+                  <h4 class="fw-bold" id="total-shipments">0</h4>
+                  <p class="small opacity-75 mb-0">Total Shipments</p>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="glass-card-sm text-center py-4">
+                  <i class="fas fa-truck fa-2x mb-3 neon-text"></i>
+                  <h4 class="fw-bold" id="active-shipments">0</h4>
+                  <p class="small opacity-75 mb-0">Active Today</p>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="glass-card-sm text-center py-4">
+                  <i class="fas fa-check-circle fa-2x mb-3 neon-text"></i>
+                  <h4 class="fw-bold" id="delivered-today">0</h4>
+                  <p class="small opacity-75 mb-0">Delivered Today</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+      <!-- ===== SHIPMENT LIST SECTION ===== -->
+    <section class="shipments-list py-4">
+      <div class="container">
+        <div class="glass-card p-4 p-lg-5">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="mb-0">
+              <i class="fas fa-list me-2"></i>Recent Shipments
+            </h3>
+            <div class="d-flex gap-2">
+              <button class="btn glass-btn" onclick="refreshShipments()">
+                <i class="fas fa-sync-alt me-2"></i>Refresh
+              </button>
+              <button class="btn neon-btn-primary" onclick="addNewShipment()">
+                <i class="fas fa-plus me-2"></i>Add New
+              </button>
+            </div>
+          </div>
+          
+          <!-- Filter/Search Bar -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <div class="input-group">
+                <span class="input-group-text glass-input border-end-0">
+                  <i class="fas fa-search"></i>
+                </span>
+                <input type="text" class="form-control glass-input border-start-0" 
+                       id="shipmentSearch" placeholder="Search shipments...">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <select class="form-control glass-input" id="statusFilter">
+                <option value="all">All Statuses</option>
+                <option value="In Transit">In Transit</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Processing">Processing</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Shipments Table -->
+          <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle">
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <input type="checkbox" id="selectAll">
+                  </th>
+                  <th scope="col">Tracking Code</th>
+                  <th scope="col">Sender</th>
+                  <th scope="col">Receiver</th>
+                  <th scope="col">Origin</th>
+                  <th scope="col">Destination</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Expected</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="shipmentsTableBody">
+                <!-- Shipments will be loaded here -->
+                <tr>
+                  <td colspan="9" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                      <span class="visually-hidden">Loading shipments...</span>
+                    </div>
+                    <p class="mt-3 opacity-75">Loading shipments...</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Pagination -->
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="opacity-75">
+              Showing <span id="showingCount">0</span> of <span id="totalCount">0</span> shipments
+            </div>
+            <div>
+              <button class="btn glass-btn me-2" onclick="previousPage()">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <span class="mx-2">Page <span id="currentPage">1</span></span>
+              <button class="btn glass-btn ms-2" onclick="nextPage()">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Bulk Actions -->
+          <div class="bulk-actions mt-4 p-3 glass-card-sm" style="display: none;" id="bulkActions">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <i class="fas fa-check-square me-2"></i>
+                <span id="selectedCount">0</span> shipment(s) selected
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-success" onclick="markSelectedComplete()">
+                  <i class="fas fa-check me-1"></i> Mark Complete
+                </button>
+                <button class="btn btn-sm btn-danger" onclick="deleteSelectedShipments()">
+                  <i class="fas fa-trash me-1"></i> Delete
+                </button>
+                <button class="btn btn-sm glass-btn" onclick="clearSelection()">
+                  Clear Selection
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="glass-footer py-4">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-3 mb-md-0">
+          <h4 class="neon-text fw-bold">
+            <i class="fas fa-rocket me-2"></i>Trust Logistics Admin
+          </h4>
+          <p class="small opacity-75 mb-0">Shipment Management System</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="small mt-2 opacity-75 mb-0">The future of delivery tracking is here</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+    <script src="admin_script.js"></script>
+
+  <!-- Bootstrap JS -->
+  <script src="JS/bootstrap.bundle.min.js"></script>
+
+  
+  <!-- Add some admin-specific styles -->
+  <style>
+    .admin-icon {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(157, 78, 221, 0.1));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      font-size: 48px;
+      color: var(--neon-cyan);
+      border: 2px solid rgba(0, 243, 255, 0.3);
+    }
+    
+    .form-floating .glass-input {
+      height: calc(3.5rem + 2px);
+      line-height: 1.25;
+    }
+    
+    .form-floating label {
+      color: rgba(255, 255, 255, 0.6);
+      padding-left: 0.75rem;
+    }
+    
+    .success-animation {
+      animation: successPulse 2s ease-in-out;
+    }
+    
+    @keyframes successPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    /* Form focus states */
+    .form-floating .glass-input:focus {
+      padding-top: 1.625rem;
+      padding-bottom: 0.625rem;
+    }
+    
+    .form-floating > label {
+      transform-origin: 0 0;
+      transition: all 0.2s ease-in-out;
+    }
+    
+    .form-floating .glass-input:focus ~ label,
+    .form-floating .glass-input:not(:placeholder-shown) ~ label {
+      transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+      color: var(--neon-cyan);
+    }
+  </style>
+</body>
+</html>
