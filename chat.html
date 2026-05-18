@@ -368,6 +368,229 @@
       scrollbar-color: var(--neon-cyan) rgba(20, 25, 40, 0.5);
     }
 
+    /* ===== IMAGE MESSAGE STYLES ===== */
+.message-image {
+  max-width: 250px;
+  max-height: 200px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+
+.message-image:hover {
+  transform: scale(1.02);
+  border-color: var(--neon-cyan);
+}
+
+.message-image.sent {
+  border-radius: 12px 12px 4px 12px;
+}
+
+.message-image.received {
+  border-radius: 12px 12px 12px 4px;
+}
+
+/* Image Preview Modal */
+.image-preview-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(10px);
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.image-preview-content {
+  max-width: 90%;
+  max-height: 90%;
+  position: relative;
+}
+
+.image-preview-content img {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 12px;
+  border: 2px solid var(--neon-cyan);
+}
+
+.image-preview-close {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.image-preview-close:hover {
+  background: rgba(255, 71, 87, 0.3);
+  border-color: #ff4757;
+  transform: scale(1.1);
+}
+
+/* Upload progress indicator */
+.upload-progress {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(20, 25, 40, 0.95);
+  border: 1px solid var(--neon-cyan);
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  z-index: 4000;
+  backdrop-filter: blur(10px);
+  min-width: 300px;
+}
+
+.upload-progress i {
+  font-size: 3rem;
+  color: var(--neon-cyan);
+  margin-bottom: 1rem;
+  animation: spin 2s linear infinite;
+}
+
+.upload-progress p {
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.upload-progress .progress-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.upload-progress .progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+
+/* FIXED INPUT GROUP ALIGNMENT */
+.input-group-custom {
+    background: rgba(20, 25, 40, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 30px;
+    padding: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.chat-textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 0.8rem 1rem;
+    max-height: 120px;
+    resize: none;
+    font-size: 1rem;
+    outline: none;
+}
+
+/* Image upload button - FIXED */
+.chat-action-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--neon-cyan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.chat-action-btn:hover {
+    background: rgba(0, 243, 255, 0.2);
+    border-color: var(--neon-cyan);
+    transform: scale(1.1);
+}
+
+.send-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* Image message styles */
+.message-image {
+    max-width: 250px;
+    max-height: 200px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.message-image.sent {
+    border-radius: 12px 12px 4px 12px;
+}
+
+.message-image.received {
+    border-radius: 12px 12px 12px 4px;
+}
+
+.message-image:hover {
+    transform: scale(1.02);
+    border-color: var(--neon-cyan);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .message-image {
+    max-width: 200px;
+    max-height: 150px;
+  }
+  
+  .image-preview-close {
+    top: -30px;
+    right: 0;
+  }
+}
+
     /* Animations */
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(0, 255, 157, 0.7); }
@@ -542,42 +765,51 @@
     </div>
 
     <!-- Chat Input Area -->
-    <footer class="chat-footer">
-      <div class="container">
-        <div class="row">
-          <div class="col-12">
-            <!-- Input Group -->
-            <div class="input-group-custom mb-3">
-              <textarea 
-                class="chat-textarea" 
-                id="messageInput" 
-                placeholder="Type your message here..." 
-                rows="1"
-                oninput="autoResize(this)"
-                onkeypress="handleKeyPress(event)"
-              ></textarea>
-              <button class="send-btn" onclick="sendMessage()" id="sendButton">
-                <i class="fas fa-paper-plane"></i>
-              </button>
-            </div>
+<footer class="chat-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <!-- Input Group with proper alignment -->
+        <div class="input-group-custom mb-3">
+          <textarea 
+            class="chat-textarea" 
+            id="messageInput" 
+            placeholder="Type your message here..." 
+            rows="1"
+            oninput="autoResize(this)"
+            onkeypress="handleKeyPress(event)"
+          ></textarea>
+          
+          <!-- Image upload button -->
+          <button type="button" class="chat-action-btn" onclick="triggerImageUpload()" title="Upload Image">
+            <i class="fas fa-image"></i>
+          </button>
+          
+          <!-- Send button -->
+          <button type="button" class="send-btn" onclick="sendMessage()" id="sendButton">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+        
+        <!-- Hidden file input -->
+        <input type="file" id="imageUpload" accept="image/*" style="display: none;">
 
-            <!-- Quick Replies -->
-            <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start">
-              <button class="quick-reply-btn" onclick="quickReply('📦 Where is my package?')">
-                📦 Track Package
-              </button>
-              <button class="quick-reply-btn" onclick="quickReply('⏰ Estimated delivery time?')">
-                ⏰ Delivery Time
-              </button>
-              <button class="quick-reply-btn" onclick="quickReply('📍 Change delivery address')">
-                📍 Change Address
-              </button>
-             
-            </div>
-          </div>
+        <!-- Quick Replies -->
+        <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start">
+          <button class="quick-reply-btn" onclick="quickReply('📦 Where is my package?')">
+            📦 Track Package
+          </button>
+          <button class="quick-reply-btn" onclick="quickReply('⏰ Estimated delivery time?')">
+            ⏰ Delivery Time
+          </button>
+          <button class="quick-reply-btn" onclick="quickReply('📍 Change delivery address')">
+            📍 Change Address
+          </button>
         </div>
       </div>
-    </footer>
+    </div>
+  </div>
+</footer>
   </div>
 
   <!-- Bootstrap JS -->
@@ -791,45 +1023,97 @@
       }, 3000);
     }
     
-    function displayMessage(msg) {
-      console.log('Displaying message:', msg);
+   function displayMessage(msg) {
+  console.log('Displaying message:', msg);
+  
+  const container = document.getElementById('messagesContainer');
+  if (!container) {
+    console.error('Messages container not found');
+    return;
+  }
+  
+  // Hide welcome message if visible
+  const welcomeMsg = document.getElementById('welcomeMessage');
+  if (welcomeMsg && welcomeMsg.style.display !== 'none') {
+    welcomeMsg.style.display = 'none';
+  }
+  
+  // Check if message already exists (prevent duplicates)
+  const existingMessages = container.querySelectorAll('.message-row');
+  for (let i = 0; i < existingMessages.length; i++) {
+    const timeElement = existingMessages[i].querySelector('.message-time');
+    if (timeElement) {
+      const messageContent = existingMessages[i].querySelector('.message-bubble') || 
+                            existingMessages[i].querySelector('.message-image');
+      const msgTime = new Date(msg.created_at).toLocaleTimeString();
       
-      const container = document.getElementById('messagesContainer');
-      
-      // Check if message already exists (prevent duplicates)
-      const existingMessages = container.querySelectorAll('.message-row');
-      for (let i = 0; i < existingMessages.length; i++) {
-        const timeElement = existingMessages[i].querySelector('.message-time');
-        if (timeElement) {
-          const bubble = existingMessages[i].querySelector('.message-bubble');
-          const msgTime = new Date(msg.created_at).toLocaleTimeString();
-          
-          if (timeElement.textContent.includes(msgTime) && 
-              bubble && bubble.textContent === msg.message) {
-            console.log('Duplicate message detected, skipping');
+      if (timeElement.textContent.includes(msgTime)) {
+        if (messageContent) {
+          // For text messages
+          if (messageContent.classList.contains('message-bubble') && 
+              messageContent.textContent === msg.message) {
+            console.log('Duplicate text message detected, skipping');
+            return;
+          }
+          // For image messages
+          if (messageContent.classList.contains('message-image') && 
+              messageContent.src === msg.image_url) {
+            console.log('Duplicate image message detected, skipping');
             return;
           }
         }
       }
-      
-      const messageRow = document.createElement('div');
-      messageRow.className = `message-row ${msg.sender_type === 'user' ? 'sent' : 'received'}`;
-      
-      const time = new Date(msg.created_at).toLocaleTimeString([], { 
-        hour: '2-digit', 
-        minute: '2-digit' 
-      });
-      
-      messageRow.innerHTML = `
-        <div class="message-wrapper">
-          <div class="message-bubble">${escapeHtml(msg.message)}</div>
-          <div class="message-time">${time}</div>
-        </div>
-      `;
-      
-      container.appendChild(messageRow);
     }
+  }
+  
+  const messageRow = document.createElement('div');
+  messageRow.className = `message-row ${msg.sender_type === 'user' ? 'sent' : 'received'}`;
+  
+  const time = new Date(msg.created_at).toLocaleTimeString([], { 
+    hour: '2-digit', 
+    minute: '2-digit' 
+  });
+  
+  // Check if it's an image message
+  if (msg.message_type === 'image' && msg.image_url) {
+    // Ensure image URL is correct
+    const imageUrl = msg.image_url.startsWith('http') || msg.image_url.startsWith('/') 
+      ? msg.image_url 
+      : '../' + msg.image_url; // Adjust path as needed
     
+    messageRow.innerHTML = `
+      <div class="message-wrapper">
+        <div class="image-container">
+          <img src="${imageUrl}" 
+               class="message-image ${msg.sender_type === 'user' ? 'sent' : 'received'}" 
+               onclick="previewImage('${imageUrl}')" 
+               alt="Shared image"
+               loading="lazy"
+               onerror="this.onerror=null; this.src='assets/image-placeholder.png'; this.classList.add('image-error');">
+          ${msg.message ? `<div class="image-caption">${escapeHtml(msg.message)}</div>` : ''}
+        </div>
+        <div class="message-time">${time}</div>
+      </div>
+    `;
+  } else {
+    // Text message
+    const messageText = msg.message ? escapeHtml(msg.message) : '';
+    
+    messageRow.innerHTML = `
+      <div class="message-wrapper">
+        <div class="message-bubble ${msg.sender_type === 'user' ? 'user-bubble' : 'admin-bubble'}">
+          ${messageText}
+        </div>
+        <div class="message-time">${time}</div>
+      </div>
+    `;
+  }
+  
+  container.appendChild(messageRow);
+  
+  // Scroll to bottom after adding message
+  scrollToBottom();
+}
     function addDateSeparator(dateString) {
       const container = document.getElementById('messagesContainer');
       const separator = document.createElement('div');
@@ -967,6 +1251,117 @@
       const wrapper = document.getElementById('messagesWrapper');
       wrapper.scrollTop = wrapper.scrollHeight;
     }
+
+  // ===== SIMPLE IMAGE UPLOAD - NO CAPTIONS =====
+
+function triggerImageUpload() {
+    document.getElementById('imageUpload').click();
+}
+
+async function uploadImage(file) {
+    if (!sessionId) {
+        alert('Chat session not initialized');
+        return;
+    }
+
+    // Show uploading message
+    const loadingMsg = document.createElement('div');
+    loadingMsg.className = 'system-message';
+    loadingMsg.id = 'uploadingMsg';
+    loadingMsg.innerHTML = '<span><i class="fas fa-spinner fa-spin me-2"></i>Uploading image...</span>';
+    document.getElementById('messagesContainer').appendChild(loadingMsg);
+    scrollToBottom();
+
+    const formData = new FormData();
+    formData.append('image', file);
+    formData.append('session_id', sessionId);
+    formData.append('sender_type', 'user');
+
+    try {
+        const response = await fetch('backend/upload_chat_image.php', {
+            method: 'POST',
+            body: formData
+        });
+
+        const data = await response.json();
+        
+        // Remove loading message
+        const loading = document.getElementById('uploadingMsg');
+        if (loading) loading.remove();
+
+        if (data.success) {
+            // Display image immediately
+            displayImageMessage(data.image_url);
+        } else {
+            alert('Upload failed: ' + (data.error || 'Unknown error'));
+        }
+    } catch (error) {
+        console.error('Upload error:', error);
+        const loading = document.getElementById('uploadingMsg');
+        if (loading) loading.remove();
+        alert('Upload failed. Please try again.');
+    }
+}
+
+function displayImageMessage(imageUrl) {
+    const container = document.getElementById('messagesContainer');
+    
+    // Hide welcome message
+    const welcomeMsg = document.getElementById('welcomeMessage');
+    if (welcomeMsg) welcomeMsg.style.display = 'none';
+    
+    const messageRow = document.createElement('div');
+    messageRow.className = 'message-row sent';
+    
+    const time = new Date().toLocaleTimeString([], { 
+        hour: '2-digit', 
+        minute: '2-digit' 
+    });
+    
+    // Construct correct URL
+    // If imageUrl starts with 'api/', prepend the base URL
+    const fullImageUrl = imageUrl.startsWith('http') 
+        ? imageUrl 
+        : window.location.origin + '/' + imageUrl;
+    
+    messageRow.innerHTML = `
+        <div class="message-wrapper">
+            <img src="${fullImageUrl}" 
+                 class="message-image sent" 
+                 onclick="previewImage('${fullImageUrl}')" 
+                 alt="Shared image"
+                 onerror="this.onerror=null; this.src='assets/image-placeholder.png'; console.log('Failed to load:', '${fullImageUrl}');">
+            <div class="message-time">${time}</div>
+        </div>
+    `;
+    
+    container.appendChild(messageRow);
+    scrollToBottom();
+}
+
+// File input listener
+document.getElementById('imageUpload').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        uploadImage(file);
+    }
+    this.value = '';
+});
+
+// Helper for system message
+function showSystemMessage(text, isLoading = false) {
+  const container = document.getElementById('messagesContainer');
+  const msg = document.createElement('div');
+  msg.className = 'system-message';
+  if (isLoading) {
+    msg.innerHTML = `<span><i class="fas fa-spinner fa-spin me-2"></i>${text}</span>`;
+  } else {
+    msg.innerHTML = `<span><i class="fas fa-info-circle me-2"></i>${text}</span>`;
+  }
+  container.appendChild(msg);
+  scrollToBottom();
+  return msg;
+}
   </script>
 </body>
 </html>

@@ -219,13 +219,20 @@
                       placeholder="Type your message..." 
                       rows="1"></textarea>
             <div class="input-actions">
-              <button class="input-action-btn" onclick="toggleEmojiPicker()">
-                <i class="far fa-smile"></i>
-              </button>
-              <button class="input-action-btn send-btn" onclick="sendMessage()" id="sendButton">
-                <i class="fas fa-paper-plane"></i>
-              </button>
-            </div>
+ 
+  <button class="input-action-btn" onclick="triggerImageUpload()" title="Upload Image">
+    <i class="fas fa-image"></i>
+  </button>
+  <button class="input-action-btn" onclick="toggleEmojiPicker()" title="Emoji">
+    <i class="far fa-smile"></i>
+  </button>
+  <button class="input-action-btn send-btn" onclick="sendMessage()" id="sendButton">
+    <i class="fas fa-paper-plane"></i>
+  </button>
+</div>
+
+<!-- Hidden file input -->
+<input type="file" id="imageUpload" accept="image/jpeg,image/png,image/gif,image/webp" style="display: none;">
           </div>
         </div>
       </div>

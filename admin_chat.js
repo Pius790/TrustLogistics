@@ -384,6 +384,7 @@ function displayMessages(messages) {
   let lastDate = null;
   
   messages.forEach(msg => {
+    // Add date separator if date changed
     const msgDate = new Date(msg.created_at).toDateString();
     if (msgDate !== lastDate) {
       addDateSeparator(msg.created_at);
@@ -398,19 +399,43 @@ function displayMessages(messages) {
       minute: '2-digit' 
     });
     
-    messageRow.innerHTML = `
-      <div class="message-wrapper">
-        <div class="message-bubble">${escapeHtml(msg.message)}</div>
-        <div class="message-time">
-          ${time}
-          ${msg.sender_type === 'admin' ? `
-            <span class="message-status">
-              <i class="fas fa-check${msg.is_read ? ' read' : ''}"></i>
-            </span>
-          ` : ''}
+    // Check message type and render accordingly
+    if (msg.message_type === 'image') {
+      // Render image message
+      messageRow.innerHTML = `
+        <div class="message-wrapper">
+          <img src="${msg.image_url}" 
+               class="message-image ${msg.sender_type === 'admin' ? 'sent' : 'received'}" 
+               onclick="previewImage('${msg.image_url}')" 
+               alt="Shared image"
+               loading="lazy"
+               onerror="this.onerror=null; this.src='assets/image-error.png';">
+          <div class="message-time">
+            ${time}
+            ${msg.sender_type === 'admin' ? `
+              <span class="message-status">
+                <i class="fas fa-check${msg.is_read ? ' read' : ''}"></i>
+              </span>
+            ` : ''}
+          </div>
         </div>
-      </div>
-    `;
+      `;
+    } else {
+      // Render text message
+      messageRow.innerHTML = `
+        <div class="message-wrapper">
+          <div class="message-bubble">${escapeHtml(msg.message)}</div>
+          <div class="message-time">
+            ${time}
+            ${msg.sender_type === 'admin' ? `
+              <span class="message-status">
+                <i class="fas fa-check${msg.is_read ? ' read' : ''}"></i>
+              </span>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
     
     messagesArea.appendChild(messageRow);
   });
@@ -1016,6 +1041,102 @@ function filterSessions(sessions, term) {
     (s.tracking_code && s.tracking_code.toLowerCase().includes(lowerTerm))
   );
 }
+
+// ===== SIMPLE IMAGE UPLOAD - NO CAPTIONS =====
+
+function triggerImageUpload() {
+    document.getElementById('imageUpload').click();
+}
+
+async function uploadImage(file) {
+    if (!sessionId) {
+        alert('Chat session not initialized');
+        return;
+    }
+
+    // Show uploading message
+    const loadingMsg = document.createElement('div');
+    loadingMsg.className = 'system-message';
+    loadingMsg.id = 'uploadingMsg';
+    loadingMsg.innerHTML = '<span><i class="fas fa-spinner fa-spin me-2"></i>Uploading image...</span>';
+    document.getElementById('messagesContainer').appendChild(loadingMsg);
+    scrollToBottom();
+
+    const formData = new FormData();
+    formData.append('image', file);
+    formData.append('session_id', sessionId);
+    formData.append('sender_type', 'user');
+
+    try {
+        const response = await fetch('backend/upload_chat_image.php', {
+            method: 'POST',
+            body: formData
+        });
+
+        const data = await response.json();
+        
+        // Remove loading message
+        const loading = document.getElementById('uploadingMsg');
+        if (loading) loading.remove();
+
+        if (data.success) {
+            // Display image immediately
+            displayImageMessage(data.image_url);
+        } else {
+            alert('Upload failed: ' + (data.error || 'Unknown error'));
+        }
+    } catch (error) {
+        console.error('Upload error:', error);
+        const loading = document.getElementById('uploadingMsg');
+        if (loading) loading.remove();
+        alert('Upload failed. Please try again.');
+    }
+}
+
+function displayImageMessage(imageUrl) {
+    const container = document.getElementById('messagesContainer');
+    
+    // Hide welcome message
+    const welcomeMsg = document.getElementById('welcomeMessage');
+    if (welcomeMsg) welcomeMsg.style.display = 'none';
+    
+    const messageRow = document.createElement('div');
+    messageRow.className = 'message-row sent';
+    
+    const time = new Date().toLocaleTimeString([], { 
+        hour: '2-digit', 
+        minute: '2-digit' 
+    });
+    
+    // Construct correct URL
+    // If imageUrl starts with 'api/', prepend the base URL
+    const fullImageUrl = imageUrl.startsWith('http') 
+        ? imageUrl 
+        : window.location.origin + '/' + imageUrl;
+    
+    messageRow.innerHTML = `
+        <div class="message-wrapper">
+            <img src="${fullImageUrl}" 
+                 class="message-image sent" 
+                 onclick="previewImage('${fullImageUrl}')" 
+                 alt="Shared image"
+                 onerror="this.onerror=null; this.src='assets/image-placeholder.png'; console.log('Failed to load:', '${fullImageUrl}');">
+            <div class="message-time">${time}</div>
+        </div>
+    `;
+    
+    container.appendChild(messageRow);
+    scrollToBottom();
+}
+
+// File input listener
+document.getElementById('imageUpload').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        uploadImage(file);
+    }
+    this.value = '';
+});
 
 // Make functions globally available
 window.selectChat = selectChat;

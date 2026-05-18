@@ -1100,6 +1100,141 @@ html, body {
   color: #ff4757;
 }
 
+/* ===== IMAGE MESSAGE STYLES ===== */
+.message-image {
+  max-width: 250px;
+  max-height: 200px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+
+.message-image:hover {
+  transform: scale(1.02);
+  border-color: var(--neon-cyan);
+}
+
+.message-image.sent {
+  border-radius: 12px 12px 4px 12px;
+}
+
+.message-image.received {
+  border-radius: 12px 12px 12px 4px;
+}
+
+/* Image Preview Modal */
+.image-preview-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(10px);
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.image-preview-content {
+  max-width: 90%;
+  max-height: 90%;
+  position: relative;
+}
+
+.image-preview-content img {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 12px;
+  border: 2px solid var(--neon-cyan);
+}
+
+.image-preview-close {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.image-preview-close:hover {
+  background: rgba(255, 71, 87, 0.3);
+  border-color: #ff4757;
+  transform: scale(1.1);
+}
+
+/* Upload progress indicator */
+.upload-progress {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(20, 25, 40, 0.95);
+  border: 1px solid var(--neon-cyan);
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  z-index: 4000;
+  backdrop-filter: blur(10px);
+  min-width: 300px;
+}
+
+.upload-progress i {
+  font-size: 3rem;
+  color: var(--neon-cyan);
+  margin-bottom: 1rem;
+  animation: spin 2s linear infinite;
+}
+
+.upload-progress p {
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.upload-progress .progress-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.upload-progress .progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .message-image {
+    max-width: 200px;
+    max-height: 150px;
+  }
+  
+  .image-preview-close {
+    top: -30px;
+    right: 0;
+  }
+}
+
 @keyframes slideDown {
   from {
     opacity: 0;
